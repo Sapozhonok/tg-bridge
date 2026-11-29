@@ -1,10 +1,6 @@
 export default async function handler(req, res) {
-  const { path = "" } = req.query;
-  const cleanPath = Array.isArray(path) ? path.join("/") : path;
-  const urlObj = new URL(req.url, `http://${req.headers.host}`);
-  urlObj.searchParams.delete("path");
-
-  const targetUrl = "https" + "://" + "api.telegram.org/" + cleanPath + urlObj.search;
+  const path = req.url.replace(/^\/api\/proxy\/?/, "");
+  const targetUrl = "https" + "://" + "api.telegram.org/" + path;
 
   const headers = { ...req.headers };
   delete headers.host;
